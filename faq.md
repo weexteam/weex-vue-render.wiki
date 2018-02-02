@@ -15,7 +15,7 @@ html, body {
 
 ## Warning or error about $processStyle ?
 
-> There's a warning / error in chrome dev tool's console grumbling about `$processStyle`.
+> There's a warning / error in console grumbling about `$processStyle`.
 
 You must use the **weex-vue-precompiler** in your vue-loader config together with weex-vue-render who's version is larger than 1.0. **The `$processStyle` is a hook from the old version renderer, which is deprecated in 1.x**.
 
