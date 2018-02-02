@@ -2,7 +2,7 @@
 
 > Why is my weex.config.env.deviceHeight got 0 on web platform ?
 
-That is because your html element's `clientHeight` is 0. You should set your html element's height to `100%`, since the `deviceHeight` is obtained from `document.documentElement.clientWidth` in weex-vue-render. So if your html element is not stretched to the full screen, then the value you got would be unexpected.
+That is because your html element's `clientHeight` is 0. **You should set your html element's height to `100%`, since the `deviceHeight` is obtained from `document.documentElement.clientWidth` in weex-vue-render**. So if your html element is not stretched to the full screen, then the value you got would be unexpected.
 
 You could write a css style in the your `index.html`:
 
@@ -17,7 +17,7 @@ html, body {
 
 > There's a warning / error in chrome dev tool's console grumbling about `$processStyle`.
 
-You must use the **weex-vue-precompiler** in your vue-loader config together with weex-vue-render who's version is larger than 1.0. The `$processStyle` is a hook from the old version renderer, which is deprecated in 1.x.
+You must use the **weex-vue-precompiler** in your vue-loader config together with weex-vue-render who's version is larger than 1.0. **The `$processStyle` is a hook from the old version renderer, which is deprecated in 1.x**.
 
 Please read the [packing](https://github.com/weexteam/weex-vue-render/#pack-your-vue-file-to-webbundlejs) sample in readme  and you'll find the recommend packing config. Here is a copy to the sample:
 
@@ -54,7 +54,7 @@ Please read the [packing](https://github.com/weexteam/weex-vue-render/#pack-your
 
 > Why my `const xx = weex.requrieModule('xx')` got undefined ?
 
-It's because the 'xx' module hasn't been registered yet before your `requireModule` statement. This happens a lot when you initiate weex using `weex.init(Vue)`, but with a `import App from 'App.vue'` following behind. The import will be executed first, and within that the `requireModule` statement happened instantly.
+It's because the 'xx' module hasn't been registered yet before your `requireModule` statement. **The built-in modules is registered in the `weex.init` method, and before that, the `requireModule` will always got a undefined.** This happens a lot when you initiate weex using `weex.init(Vue)`, but with a `import App from 'App.vue'` following behind. The import will be executed first, and within that the `requireModule` statement happened instantly.
 
 ```javascript
 import Vue from 'vue/dist/runtime.common.min'
