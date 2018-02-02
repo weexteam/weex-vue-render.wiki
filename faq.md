@@ -4,7 +4,7 @@
 
 That is because your html element's `clientHeight` is 0. **You should set your html element's height to `100%`, since the `deviceHeight` is obtained from `document.documentElement.clientWidth` in weex-vue-render**. So if your html element is not stretched to the full screen, then the value you got would be unexpected.
 
-You could write a css style in the your `index.html`:
+You could write a css style in your `index.html`:
 
 ```css
 html, body {
