@@ -50,7 +50,7 @@ Please read the [packing](https://github.com/weexteam/weex-vue-render/#pack-your
 }
 ```
 
-## Result of requireModule is undefined ?
+## weex.requireModule('xx') got undefined ?
 
 > Why my `const xx = weex.requrieModule('xx')` got undefined ?
 
