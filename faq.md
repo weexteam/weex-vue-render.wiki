@@ -54,7 +54,7 @@ Please read the [packing](https://github.com/weexteam/weex-vue-render/#pack-your
 
 > Why my `const xx = weex.requrieModule('xx')` got undefined ?
 
-It's because the 'xx' module hasn't been registered yet before your `requireModule` statement. This happens a lot when you initiate weex using `weex.init(Vue)`, but with a `import App from 'App.vue'` following behind. The import will be executed first, and within that `.vue` file the `requireModule` statement happened instantly.
+It's because the 'xx' module hasn't been registered yet before your `requireModule` statement. This happens a lot when you initiate weex using `weex.init(Vue)`, but with a `import App from 'App.vue'` following behind. The import will be executed first, and within that the `requireModule` statement happened instantly.
 
 ```javascript
 import Vue from 'vue/dist/runtime.common.min'
